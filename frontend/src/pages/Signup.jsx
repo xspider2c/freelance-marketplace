@@ -40,10 +40,10 @@ export default function Signup() {
       {formError && <p className="alert bad" role="alert">{formError}</p>}
       <form onSubmit={onSubmit} noValidate>
         <div className="row">
-          <TextField id="firstName" name="firstName" label="نام" autoComplete="given-name"
+          <TextField id="firstName" name="firstName" label="نام" dir="ltr" autoComplete="given-name"
             value={form.firstName} onChange={onChange} error={errors.firstName} />
-          <TextField id="lastName" name="lastName" label="نام خانوادگی" autoComplete="family-name"
-            value={form.lastName} onChange={onChange} error={errors.lastName} />
+          <TextField id="lastName" name="lastName" label="نام خانوادگی" dir="ltr" autoComplete="family-name"
+             value={form.lastName} onChange={onChange} error={errors.lastName} />
         </div>
         <TextField id="email" name="email" label="ایمیل" type="email" dir="ltr" autoComplete="email"
           value={form.email} onChange={onChange} error={errors.email} />
