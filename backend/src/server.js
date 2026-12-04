@@ -8,6 +8,7 @@ const session = require('express-session');
 const pgSession = require('connect-pg-simple')(session);
 const pool = require('./db');
 const authRoutes = require('./routes/auth');
+const marketplaceRoutes = require('./routes/marketplace');
 
 const isProd = process.env.NODE_ENV === 'production';
 if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) {
@@ -31,6 +32,7 @@ app.use(session({
 }));
 
 app.use('/api/auth', authRoutes);
+app.use('/api', marketplaceRoutes);
 app.use('/api', (req, res) => res.status(404).json({ error: 'مسیر یافت نشد.' }));
 
 // در حالت production اگر فرانت‌اند build شده باشد از همین سرور ارائه می‌شود

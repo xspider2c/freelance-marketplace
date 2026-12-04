@@ -20,6 +20,7 @@ export default function Welcome() {
         <div><dt>ایمیل</dt><dd dir="ltr">{user.email}</dd></div>
         <div><dt>نوع حساب</dt><dd>{user.isAdmin ? 'مدیر' : 'کاربر عادی'}</dd></div>
       </dl>
+      <a className="btn" href="/marketplace">ورود به بازار پروژه‌ها</a>
       <button className="btn btn-quiet" type="button" onClick={onLogout} disabled={busy}>
         {busy ? 'در حال خروج…' : 'خروج'}
       </button>

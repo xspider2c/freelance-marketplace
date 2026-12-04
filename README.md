@@ -163,3 +163,56 @@ Open http://localhost:5173. For "forgot password", copy the link printed in the 
 MR. G
 
 
+
+
+## Exercise 5 - Project Workspace & Lifecycle
+
+The Exercise 5 implementation adds project browsing/creation, proposal submission and acceptance, a restricted project workspace, project messaging, submissions, revision requests, final approval, reviews, ratings, and in-app notifications.
+
+### Apply the migration
+
+For an existing database created from `database/schema.sql`, run:
+
+```bash
+psql -d freelance_marketplace -f database/migrations/003_project_workspace.sql
+```
+
+Do **not** rerun `database/schema.sql` on a database containing real data because it drops and recreates the schema.
+
+### Run the application
+
+```bash
+# terminal 1
+cd backend
+cp .env.example .env   # configure DATABASE_URL and SESSION_SECRET
+npm install
+npm run dev
+
+# terminal 2
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`, create two regular accounts, use one as employer and the other as freelancer, publish a project, submit a proposal, and accept it from the employer account. The accepted parties can then open the workspace.
+
+### Exercise 5 API summary
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/projects?q=` | Browse and live-search open projects |
+| POST | `/api/projects` | Create a project |
+| GET | `/api/projects/mine` | Employer's projects |
+| POST | `/api/projects/:id/proposals` | Submit a proposal |
+| GET | `/api/projects/:id/proposals` | Employer views proposals |
+| POST | `/api/proposals/:id/accept` | Accept a proposal |
+| GET | `/api/projects/:id/workspace` | Load authorized workspace |
+| GET/POST | `/api/projects/:id/messages` | Read/send project messages |
+| POST | `/api/projects/:id/submissions` | Submit a work version |
+| POST | `/api/submissions/:id/request-revision` | Request changes |
+| POST | `/api/submissions/:id/approve` | Approve final work |
+| POST | `/api/projects/:id/reviews` | Review the other participant |
+| GET | `/api/users/:id/reviews` | View reviews and average rating |
+| GET | `/api/notifications` | List notifications |
+
+Deliverables are currently shared as an external URL. The API enforces that only the selected freelancer can submit, only the employer can approve/request revisions, only accepted participants can access the workspace and messages, and reviews are allowed only after completion.
